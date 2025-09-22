@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Plagiarism Checker — Web App</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <div class="main-container">
+    <h2 class="header">Plagiarism Checker</h2>
+    <p class="note">
+      Paste text into the boxes OR upload two .txt files. Uploaded files override pasted text.
+    </p>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul style="color: red;">
+          {% for m in messages %}<li>{{m}}</li>{% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" enctype="multipart/form-data">
+      <div class="row">
+        <div class="col">
+          <h4>Document A</h4>
+          <input type="file" name="file1" accept=".txt">
+          <textarea name="paste1" placeholder="Or paste text A here..."></textarea>
+        </div>
+        <div class="col">
+          <h4>Document B</h4>
+          <input type="file" name="file2" accept=".txt">
+          <textarea name="paste2" placeholder="Or paste text B here..."></textarea>
+        </div>
+      </div>
+      <button type="submit">Check Plagiarism</button>
+    </form>
+  </div>
+</body>
+</html>

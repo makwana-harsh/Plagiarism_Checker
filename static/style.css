@@ -1,0 +1,111 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f2f5;
+  margin: 0;
+  padding: 0;
+  color: #222;
+}
+
+a {
+  text-decoration: none;
+  color: #2b6cb0;
+  transition: color 0.3s;
+}
+
+a:hover {
+  color: #1a4a80;
+}
+
+/* Main container for both , result.html and index.html */
+.main-container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-radius: 8px;
+}
+
+/* Header for both , result.html and index.html  */
+.header {
+  text-align: center;
+  border-bottom: 2px solid #2b6cb0;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  color: #2b6cb0;
+}
+
+/* Notes and small text */
+.note, .small {
+  color: #666;
+  font-size: 0.9em;
+  margin-bottom: 10px;
+}
+
+/* Form rows and columns */
+.row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.col {
+  flex: 1;
+  min-width: 250px;
+}
+
+/* Inputs and textareas */
+input[type="file"], textarea {
+  width: 100%;
+  display: block;
+  margin-bottom: 10px;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  font-size: 1em;
+  box-sizing: border-box;
+}
+
+textarea {
+  height: 120px;
+  resize: vertical;
+}
+
+/* Buttons */
+button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  background: #2b6cb0;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: #1a4a80;
+}
+
+/* Meter and matches */
+.meter {
+  font-size: 1.4em;
+  margin-bottom: 16px;
+}
+
+.match {
+  background: #ffe6e6;
+  padding: 10px 12px;
+  margin: 10px 0;
+  border-left: 4px solid #ff4d4d;
+  border-radius: 4px;
+}
+
+pre {
+  white-space: pre-wrap;
+  background: #f8f8f8;
+  padding: 12px;
+  border-radius: 4px;
+  overflow-x: auto;
+}

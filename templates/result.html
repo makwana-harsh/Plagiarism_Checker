@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Result — Plagiarism Check</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <div class="main-container">
+    <a href="/">← Back</a>
+    <h2 class="header">Plagiarism Report</h2>
+
+    <div class="meter">
+      Document similarity: <strong>{{ percent }}%</strong>
+      <span class="small">(TF-IDF cosine similarity)</span>
+    </div>
+
+    <h3>Sentence-level matches (threshold: 75%)</h3>
+    {% if matches %}
+      <p class="small">These sentences in Document A matched something in Document B.</p>
+      {% for m in matches %}
+        <div class="match">
+          <strong>Doc A:</strong> <em>{{m.s1}}</em><br>
+          <strong>Doc B (best match):</strong> <em>{{m.s2}}</em><br>
+          <strong>Score:</strong> {{m.score}}
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No high-scoring sentence matches found (>= 75%).</p>
+    {% endif %}
+
+    <h3>Raw documents</h3>
+    <h4>Document A</h4>
+    <pre>{{ text1 }}</pre>
+    <h4>Document B</h4>
+    <pre>{{ text2 }}</pre>
+  </div>
+</body>
+</html>
